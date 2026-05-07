@@ -1,0 +1,15 @@
+{
+  "name": "rainbowwallet",
+  "version": "1.0.0",
+  "description": "Offline recovery toolkit for rainbow wallet private key backups: BIP39 validation and batch scanning.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "rainbow-wallet": "src/cli/main.ts",
+    "rainbow-wallet-private": "src/cli/main.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test",
+    "build": "node --experimental-strip-types --check src/cli/main.ts"
+  }
+}
