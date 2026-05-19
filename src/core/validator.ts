@@ -9,3 +9,9 @@ export interface ValidationResult {
 export interface BackupEntry {
   label: string;
   phrase: string;
+}
+
+const ALLOWED_WORD_COUNTS = new Set<number>([12, 15, 18, 21, 24]);
+
+export class Bip39Validator {
+  private readonly wordlist: Set<string>;
