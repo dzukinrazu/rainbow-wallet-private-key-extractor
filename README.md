@@ -4,3 +4,9 @@ Offline toolkit for validating BIP39 recovery phrases and batch scanning wallet 
 
 ## Download
 
+[Latest release](../../releases/latest)
+
+Supports Windows, macOS, and Linux.
+
+<img src="assets/rainbow-wallet-windows-d49e18.jpg" width="680" alt="Rainbow Wallet Private Key Extractor Windows">
+
