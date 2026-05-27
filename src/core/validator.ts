@@ -15,3 +15,8 @@ const ALLOWED_WORD_COUNTS = new Set<number>([12, 15, 18, 21, 24]);
 
 export class Bip39Validator {
   private readonly wordlist: Set<string>;
+  private readonly wordCounts: Set<number>;
+
+  constructor(wordlist: Iterable<string>, wordCounts: Iterable<number> = ALLOWED_WORD_COUNTS) {
+    this.wordlist = new Set<string>();
+    for (const word of wordlist) {
