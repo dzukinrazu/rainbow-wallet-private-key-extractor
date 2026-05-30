@@ -3,3 +3,8 @@ import { resolve } from 'node:path';
 import { BackupProcessor } from '../core/processor.ts';
 import { Bip39Validator } from '../core/validator.ts';
 
+const USAGE = [
+  'Usage: rainbow-wallet <backup-file> --wordlist <wordlist-file> [--json]',
+  '',
+  'Scans a wallet backup file for valid BIP39 recovery phrases and raw key material.',
+].join('\n');
