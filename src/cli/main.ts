@@ -8,3 +8,9 @@ const USAGE = [
   '',
   'Scans a wallet backup file for valid BIP39 recovery phrases and raw key material.',
 ].join('\n');
+
+function loadWordlist(path: string): string[] {
+  const text = readFileSync(path, 'utf8');
+  return text
+    .split(/\r?\n/)
+    .map((line) => line.trim().toLowerCase())
