@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { BackupProcessor } from '../src/core/processor.ts';
+import { Bip39Validator } from '../src/core/validator.ts';
+
+const SAMPLE_WORDS = [
