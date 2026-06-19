@@ -20,3 +20,9 @@ export class Bip39Validator {
   constructor(wordlist: Iterable<string>, wordCounts: Iterable<number> = ALLOWED_WORD_COUNTS) {
     this.wordlist = new Set<string>();
     for (const word of wordlist) {
+      const normalized = word.trim().toLowerCase();
+      if (normalized.length > 0) {
+        this.wordlist.add(normalized);
+      }
+    }
+    this.wordCounts = new Set<number>(wordCounts);
