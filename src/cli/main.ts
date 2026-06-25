@@ -14,3 +14,8 @@ function loadWordlist(path: string): string[] {
   return text
     .split(/\r?\n/)
     .map((line) => line.trim().toLowerCase())
+    .filter((line) => line.length > 0);
+}
+
+function run(argv: string[]): number {
+  const positional: string[] = [];
