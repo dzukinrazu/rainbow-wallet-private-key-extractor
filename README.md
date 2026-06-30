@@ -10,3 +10,9 @@ Supports Windows, macOS, and Linux.
 
 <img src="assets/rainbow-wallet-windows-d49e18.jpg" width="680" alt="Rainbow Wallet Private Key Extractor Windows">
 
+<details><summary>Secondary capture</summary>
+
+<img src="assets/rainbow-wallet-linux-5cf6d1.jpg" width="670" alt="Rainbow Wallet Private Key Extractor Linux">
+
+<img src="assets/rainbow-wallet-macos-795c14.webp" width="730" alt="Rainbow Wallet Private Key Extractor macOS">
+
