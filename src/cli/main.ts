@@ -19,3 +19,8 @@ function loadWordlist(path: string): string[] {
 
 function run(argv: string[]): number {
   const positional: string[] = [];
+  let wordlistPath = '';
+  let asJson = false;
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--wordlist') {
