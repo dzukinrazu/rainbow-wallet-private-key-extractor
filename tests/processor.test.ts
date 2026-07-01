@@ -4,3 +4,9 @@ import { BackupProcessor } from '../src/core/processor.ts';
 import { Bip39Validator } from '../src/core/validator.ts';
 
 const SAMPLE_WORDS = [
+  'abandon',
+  'ability',
+  'able',
+  'about',
+  'above',
+  'absent',
