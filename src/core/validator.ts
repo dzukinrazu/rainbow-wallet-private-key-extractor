@@ -26,3 +26,9 @@ export class Bip39Validator {
       }
     }
     this.wordCounts = new Set<number>(wordCounts);
+  }
+
+  static normalize(phrase: string): string[] {
+    return phrase
+      .trim()
+      .toLowerCase()
