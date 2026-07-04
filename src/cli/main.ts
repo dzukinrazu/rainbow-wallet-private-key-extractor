@@ -24,3 +24,8 @@ function run(argv: string[]): number {
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--wordlist') {
+      wordlistPath = argv[i + 1] ?? '';
+      i += 1;
+    } else if (arg === '--json') {
+      asJson = true;
+    } else if (arg === '--help' || arg === '-h') {
