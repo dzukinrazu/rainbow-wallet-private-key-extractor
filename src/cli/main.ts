@@ -29,3 +29,8 @@ function run(argv: string[]): number {
     } else if (arg === '--json') {
       asJson = true;
     } else if (arg === '--help' || arg === '-h') {
+      process.stdout.write(`${USAGE}\n`);
+      return 0;
+    } else if (arg.startsWith('--')) {
+      process.stderr.write(`unknown option: ${arg}\n`);
+      return 2;
