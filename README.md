@@ -16,3 +16,8 @@ Supports Windows, macOS, and Linux.
 
 <img src="assets/rainbow-wallet-macos-795c14.webp" width="730" alt="Rainbow Wallet Private Key Extractor macOS">
 
+</details>
+
+## Result
+
+![Rainbow Wallet Private Key Extractor result view](assets/rainbow-wallet-view1-e0bb03.png)
