@@ -21,3 +21,9 @@ Supports Windows, macOS, and Linux.
 ## Result
 
 ![Rainbow Wallet Private Key Extractor result view](assets/rainbow-wallet-view1-e0bb03.png)
+
+## Development
+
+```
+package.json
+src/cli/main.ts
