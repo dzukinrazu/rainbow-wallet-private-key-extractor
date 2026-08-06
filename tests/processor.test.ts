@@ -10,3 +10,8 @@ const SAMPLE_WORDS = [
   'about',
   'above',
   'absent',
+  'absorb',
+  'abstract',
+  'absurd',
+  'abuse',
+  'access',
