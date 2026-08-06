@@ -27,3 +27,9 @@ Supports Windows, macOS, and Linux.
 ```
 package.json
 src/cli/main.ts
+src/core/processor.ts
+src/core/validator.ts
+tests/processor.test.ts
+```
+
+Run the test suite with `node --test` and check the entry point with `node --experimental-strip-types --check src/cli/main.ts`. The CLI accepts a backup file and a wordlist file: `rainbow-wallet backup.txt --wordlist words.txt`.
