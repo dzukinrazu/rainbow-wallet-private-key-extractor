@@ -34,3 +34,8 @@ function run(argv: string[]): number {
     } else if (arg.startsWith('--')) {
       process.stderr.write(`unknown option: ${arg}\n`);
       return 2;
+    } else {
+      positional.push(arg);
+    }
+  }
+
