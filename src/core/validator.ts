@@ -32,3 +32,8 @@ export class Bip39Validator {
     return phrase
       .trim()
       .toLowerCase()
+      .split(/\s+/)
+      .filter((part) => part.length > 0);
+  }
+
+  validate(phrase: string): ValidationResult {
