@@ -39,3 +39,8 @@ function run(argv: string[]): number {
     }
   }
 
+  if (positional.length !== 1 || wordlistPath.length === 0) {
+    process.stderr.write(`${USAGE}\n`);
+    return 2;
+  }
+
