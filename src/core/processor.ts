@@ -9,3 +9,8 @@ export interface Finding {
 }
 
 export interface RejectedEntry {
+  label: string;
+  wordCount: number;
+  reason: string;
+}
+
