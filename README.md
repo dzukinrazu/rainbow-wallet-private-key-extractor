@@ -33,3 +33,9 @@ tests/processor.test.ts
 ```
 
 Run the test suite with `node --test` and check the entry point with `node --experimental-strip-types --check src/cli/main.ts`. The CLI accepts a backup file and a wordlist file: `rainbow-wallet backup.txt --wordlist words.txt`.
+
+The scanner works in three stages. First it parses the backup export line by line, trimming whitespace and skipping comment lines that start with a hash symbol. Next it normalizes each candidate phrase to lowercase and splits it into individual words, so stray punctuation or duplicated spaces do not cause false rejections. Finally it checks the word count, verifies every word against the supplied wordlist, and records the outcome in the report.
+
+Accepted entries are printed with their index, the SHA-256 checksum of the normalized phrase, and the detected word count. Rejected entries are printed with the same index and a short reason such as unknown word, wrong word count, or empty line. The report is written to standard output by default, and the exit code is non-zero when any entry is rejected, which makes the tool easy to wire into scripts.
+
+Licensed under MIT; see LICENSE.
