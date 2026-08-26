@@ -14,3 +14,9 @@ export interface RejectedEntry {
   reason: string;
 }
 
+export interface ScanReport {
+  total: number;
+  accepted: Finding[];
+  rejected: RejectedEntry[];
+}
+
