@@ -15,3 +15,9 @@ const SAMPLE_WORDS = [
   'absurd',
   'abuse',
   'access',
+  'accident',
+  'zoo',
+];
+
+test('Bip39Validator accepts a twelve-word phrase from the wordlist', () => {
+  const validator = new Bip39Validator(SAMPLE_WORDS);
