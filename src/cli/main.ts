@@ -44,3 +44,9 @@ function run(argv: string[]): number {
     return 2;
   }
 
+  const backupPath = resolve(process.cwd(), positional[0]);
+  const wordlistFile = resolve(process.cwd(), wordlistPath);
+  const words = loadWordlist(wordlistFile);
+  const validator = new Bip39Validator(words);
+  const processor = new BackupProcessor(validator);
+  const report = processor.scanText(readFileSync(backupPath, 'utf8'));
