@@ -50,3 +50,8 @@ function run(argv: string[]): number {
   const validator = new Bip39Validator(words);
   const processor = new BackupProcessor(validator);
   const report = processor.scanText(readFileSync(backupPath, 'utf8'));
+
+  if (asJson) {
+    process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+  } else {
+    process.stdout.write(`${BackupProcessor.formatReport(report)}\n`);
