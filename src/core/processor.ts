@@ -20,3 +20,8 @@ export interface ScanReport {
   rejected: RejectedEntry[];
 }
 
+export interface ParsedBackup {
+  entries: BackupEntry[];
+  skippedLines: number;
+}
+
