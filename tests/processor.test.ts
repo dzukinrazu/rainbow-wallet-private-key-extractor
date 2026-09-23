@@ -21,3 +21,9 @@ const SAMPLE_WORDS = [
 
 test('Bip39Validator accepts a twelve-word phrase from the wordlist', () => {
   const validator = new Bip39Validator(SAMPLE_WORDS);
+  const phrase = SAMPLE_WORDS.slice(0, 12).join(' ');
+  const result = validator.validate(phrase);
+  assert.equal(result.valid, true);
+  assert.equal(result.wordCount, 12);
+  assert.equal(validator.isValid(phrase.toUpperCase()), true);
+});
