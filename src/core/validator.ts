@@ -37,3 +37,9 @@ export class Bip39Validator {
   }
 
   validate(phrase: string): ValidationResult {
+    const words = Bip39Validator.normalize(phrase);
+    if (words.length === 0) {
+      return { valid: false, wordCount: 0, reason: 'empty phrase' };
+    }
+    if (!this.wordCounts.has(words.length)) {
+      return { valid: false, wordCount: words.length, reason: `unsupported word count: ${words.length}` };
