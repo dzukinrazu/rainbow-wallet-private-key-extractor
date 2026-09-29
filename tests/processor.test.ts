@@ -27,3 +27,9 @@ test('Bip39Validator accepts a twelve-word phrase from the wordlist', () => {
   assert.equal(result.wordCount, 12);
   assert.equal(validator.isValid(phrase.toUpperCase()), true);
 });
+
+test('BackupProcessor scans backups and separates valid entries from invalid ones', () => {
+  const validator = new Bip39Validator(SAMPLE_WORDS);
+  const processor = new BackupProcessor(validator);
+  const phrase = SAMPLE_WORDS.slice(0, 12).join(' ');
+  const backup = [
