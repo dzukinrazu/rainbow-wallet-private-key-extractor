@@ -25,3 +25,9 @@ export interface ParsedBackup {
   skippedLines: number;
 }
 
+export class BackupProcessor {
+  private readonly validator: Bip39Validator;
+
+  constructor(validator: Bip39Validator) {
+    this.validator = validator;
+  }
