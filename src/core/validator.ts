@@ -43,3 +43,9 @@ export class Bip39Validator {
     }
     if (!this.wordCounts.has(words.length)) {
       return { valid: false, wordCount: words.length, reason: `unsupported word count: ${words.length}` };
+    }
+    if (this.wordlist.size === 0) {
+      return { valid: false, wordCount: words.length, reason: 'wordlist is empty' };
+    }
+    const unknown = words.filter((word) => !this.wordlist.has(word));
+    if (unknown.length > 0) {
