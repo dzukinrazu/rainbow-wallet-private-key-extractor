@@ -31,3 +31,8 @@ export class BackupProcessor {
   constructor(validator: Bip39Validator) {
     this.validator = validator;
   }
+
+  static parseBackup(text: string): ParsedBackup {
+    const entries: BackupEntry[] = [];
+    let skippedLines = 0;
+    let index = 0;
