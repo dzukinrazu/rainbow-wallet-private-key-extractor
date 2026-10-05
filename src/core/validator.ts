@@ -49,3 +49,8 @@ export class Bip39Validator {
     }
     const unknown = words.filter((word) => !this.wordlist.has(word));
     if (unknown.length > 0) {
+      return { valid: false, wordCount: words.length, reason: `unknown words: ${unknown.join(', ')}` };
+    }
+    return { valid: true, wordCount: words.length, reason: 'ok' };
+  }
+
