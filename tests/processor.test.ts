@@ -33,3 +33,8 @@ test('BackupProcessor scans backups and separates valid entries from invalid one
   const processor = new BackupProcessor(validator);
   const phrase = SAMPLE_WORDS.slice(0, 12).join(' ');
   const backup = [
+    '# rainbow wallet backup export',
+    `primary=${phrase}`,
+    'broken=abandon abandon abandon',
+    'raw=' + 'a'.repeat(64),
+  ].join('\n');
