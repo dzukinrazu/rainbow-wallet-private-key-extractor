@@ -55,3 +55,8 @@ function run(argv: string[]): number {
     process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
   } else {
     process.stdout.write(`${BackupProcessor.formatReport(report)}\n`);
+  }
+  return report.accepted.length > 0 ? 0 : 1;
+}
+
+process.exitCode = run(process.argv.slice(2));
