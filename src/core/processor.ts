@@ -36,3 +36,8 @@ export class BackupProcessor {
     const entries: BackupEntry[] = [];
     let skippedLines = 0;
     let index = 0;
+    for (const rawLine of text.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (line.length === 0 || line.startsWith('#')) {
+        continue;
+      }
