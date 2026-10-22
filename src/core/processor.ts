@@ -41,3 +41,9 @@ export class BackupProcessor {
       if (line.length === 0 || line.startsWith('#')) {
         continue;
       }
+      index += 1;
+      const separator = line.indexOf('=');
+      if (separator > 0) {
+        const label = line.slice(0, separator).trim();
+        const value = line.slice(separator + 1).trim();
+        if (label.length > 0 && value.length > 0) {
