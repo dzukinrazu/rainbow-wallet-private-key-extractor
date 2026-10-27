@@ -54,3 +54,9 @@ export class Bip39Validator {
     return { valid: true, wordCount: words.length, reason: 'ok' };
   }
 
+  isValid(phrase: string): boolean {
+    return this.validate(phrase).valid;
+  }
+
+  static checksumHex(phrase: string): string {
+    const words = Bip39Validator.normalize(phrase);
