@@ -47,3 +47,8 @@ export class BackupProcessor {
         const label = line.slice(0, separator).trim();
         const value = line.slice(separator + 1).trim();
         if (label.length > 0 && value.length > 0) {
+          entries.push({ label, phrase: value });
+          continue;
+        }
+      }
+      if (line.length > 0) {
