@@ -38,3 +38,9 @@ test('BackupProcessor scans backups and separates valid entries from invalid one
     'broken=abandon abandon abandon',
     'raw=' + 'a'.repeat(64),
   ].join('\n');
+
+  const report = processor.scanText(backup);
+  assert.equal(report.total, 3);
+  assert.equal(report.accepted.length, 1);
+  assert.equal(report.rejected.length, 2);
+  assert.equal(report.accepted[0].label, 'primary');
