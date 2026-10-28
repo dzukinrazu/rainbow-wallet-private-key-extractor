@@ -60,3 +60,8 @@ export class Bip39Validator {
 
   static checksumHex(phrase: string): string {
     const words = Bip39Validator.normalize(phrase);
+    return createHash('sha256').update(words.join(' ')).digest('hex');
+  }
+
+  static looksLikeRawHex(value: string): boolean {
+    const trimmed = value.trim();
