@@ -52,3 +52,9 @@ export class BackupProcessor {
         }
       }
       if (line.length > 0) {
+        entries.push({ label: `entry-${index}`, phrase: line });
+      } else {
+        skippedLines += 1;
+      }
+    }
+    return { entries, skippedLines };
