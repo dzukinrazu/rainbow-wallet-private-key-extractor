@@ -58,3 +58,8 @@ export class BackupProcessor {
       }
     }
     return { entries, skippedLines };
+  }
+
+  scan(entries: Iterable<BackupEntry>): ScanReport {
+    const accepted: Finding[] = [];
+    const rejected: RejectedEntry[] = [];
