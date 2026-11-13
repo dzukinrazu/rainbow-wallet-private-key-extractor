@@ -65,3 +65,9 @@ export class Bip39Validator {
 
   static looksLikeRawHex(value: string): boolean {
     const trimmed = value.trim();
+    if (!/^[0-9a-fA-F]+$/.test(trimmed)) {
+      return false;
+    }
+    return trimmed.length === 64 || trimmed.length === 66;
+  }
+}
