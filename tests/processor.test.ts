@@ -44,3 +44,9 @@ test('BackupProcessor scans backups and separates valid entries from invalid one
   assert.equal(report.accepted.length, 1);
   assert.equal(report.rejected.length, 2);
   assert.equal(report.accepted[0].label, 'primary');
+  assert.equal(report.accepted[0].wordCount, 12);
+  assert.equal(report.accepted[0].checksum.length, 64);
+  assert.equal(report.rejected[0].label, 'broken');
+  assert.equal(report.rejected[1].label, 'raw');
+  assert.match(report.rejected[1].reason, /unsupported word count/);
+});
