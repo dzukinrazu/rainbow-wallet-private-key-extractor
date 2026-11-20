@@ -63,3 +63,8 @@ export class BackupProcessor {
   scan(entries: Iterable<BackupEntry>): ScanReport {
     const accepted: Finding[] = [];
     const rejected: RejectedEntry[] = [];
+    let total = 0;
+    for (const entry of entries) {
+      total += 1;
+      const result: ValidationResult = this.validator.validate(entry.phrase);
+      if (result.valid) {
