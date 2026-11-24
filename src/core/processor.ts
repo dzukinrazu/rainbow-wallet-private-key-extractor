@@ -68,3 +68,9 @@ export class BackupProcessor {
       total += 1;
       const result: ValidationResult = this.validator.validate(entry.phrase);
       if (result.valid) {
+        accepted.push({
+          label: entry.label,
+          wordCount: result.wordCount,
+          checksum: Bip39Validator.checksumHex(entry.phrase),
+          rawHex: Bip39Validator.looksLikeRawHex(entry.phrase),
+        });
