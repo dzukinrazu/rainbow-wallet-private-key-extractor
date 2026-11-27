@@ -74,3 +74,8 @@ export class BackupProcessor {
           checksum: Bip39Validator.checksumHex(entry.phrase),
           rawHex: Bip39Validator.looksLikeRawHex(entry.phrase),
         });
+      } else {
+        rejected.push({ label: entry.label, wordCount: result.wordCount, reason: result.reason });
+      }
+    }
+    return { total, accepted, rejected };
