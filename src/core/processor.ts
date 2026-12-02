@@ -79,3 +79,9 @@ export class BackupProcessor {
       }
     }
     return { total, accepted, rejected };
+  }
+
+  scanText(text: string): ScanReport {
+    const parsed = BackupProcessor.parseBackup(text);
+    return this.scan(parsed.entries);
+  }
