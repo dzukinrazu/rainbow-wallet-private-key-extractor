@@ -85,3 +85,8 @@ export class BackupProcessor {
     const parsed = BackupProcessor.parseBackup(text);
     return this.scan(parsed.entries);
   }
+
+  static formatReport(report: ScanReport): string {
+    const lines: string[] = [];
+    lines.push(`scanned: ${report.total}`);
+    lines.push(`accepted: ${report.accepted.length}`);
