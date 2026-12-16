@@ -90,3 +90,9 @@ export class BackupProcessor {
     const lines: string[] = [];
     lines.push(`scanned: ${report.total}`);
     lines.push(`accepted: ${report.accepted.length}`);
+    lines.push(`rejected: ${report.rejected.length}`);
+    for (const finding of report.accepted) {
+      const kind = finding.rawHex ? 'raw-hex' : 'mnemonic';
+      lines.push(`ok\t${finding.label}\t${finding.wordCount}\t${kind}\t${finding.checksum.slice(0, 16)}`);
+    }
+    for (const entry of report.rejected) {
