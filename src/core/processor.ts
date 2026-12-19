@@ -96,3 +96,8 @@ export class BackupProcessor {
       lines.push(`ok\t${finding.label}\t${finding.wordCount}\t${kind}\t${finding.checksum.slice(0, 16)}`);
     }
     for (const entry of report.rejected) {
+      lines.push(`fail\t${entry.label}\t${entry.wordCount}\t${entry.reason}`);
+    }
+    return lines.join('\n');
+  }
+}
